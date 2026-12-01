@@ -1,0 +1,41 @@
+<form action="/agendamentos/cadastrar" method="post">
+
+    <!-- SELECIONAR O PET -->
+    <div class="form-group">
+        <label for="pet_id">Pet:</label>
+
+        <select name="pet_id" id="pet_id" class="form-control" required>
+
+            <option value="">Selecione um pet</option>
+
+            <% listaPets.forEach(pet => { %>
+
+                <option value="<%= pet.id %>">
+                    <%= pet.nome %> - <%= pet.tutor %>
+                </option>
+
+            <% }) %>
+
+        </select>
+    </div>
+
+    <!-- SERVIÇO -->
+    <div class="form-group">
+        <label for="servico">Serviço:</label>
+        <input type="text" name="servico" id="servico"
+            class="form-control" required>
+    </div>
+
+    <!-- DATA DO AGENDAMENTO -->
+    <div class="form-group">
+        <label for="data_agendamento">Data:</label>
+        <input type="date" name="data_agendamento"
+            id="data_agendamento" class="form-control" required>
+    </div>
+
+    <!-- BOTÃO DE ENVIO -->
+    <button type="submit" class="btn-subtle theme-success mt-3">
+        Cadastrar
+    </button>
+
+</form>

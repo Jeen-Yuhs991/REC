@@ -1,0 +1,69 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+    <main class="container my-2 flex-grow-1">
+        <h1 class="text-center"> 
+            ESTOU NA PÁGINA DE LISTAR OS AGENDAMENTOS
+        </h1>
+
+        <!-- BOTÃO PARA PÁGINA DE CADASTRO -->
+        <a href="/agendamentos/cadastrar" class="btn-solid theme-accent">
+    + Novo agendamento
+</a>
+
+        <!-- TABELA COM OS DADOS DOS AGENDAMENTOS -->
+        <table class="table mt-5 table-bordered border-danger theme-danger fg-primary">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Pet</th>
+            <th>Espécie</th>
+            <th>Raça</th>
+            <th>Tutor</th>
+            <th>CPF</th>
+            <th>Telefone</th>
+            <th>Serviço</th>
+            <th>Data</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <% listaAgendamentos.forEach(user => { %>
+
+            <tr>
+                <td><%= user.id %></td>
+                <td><%= user.pet %></td>
+                <td><%= user.especie %></td>
+                <td><%= user.raca %></td>
+                <td><%= user.tutor %></td>
+                <td><%= user.cpf %></td>
+                <td><%= user.telefone %></td>
+                <td><%= user.servico %></td>
+
+                <!-- FORMATAR A DATA -->
+                <td>
+                    <%= new Date(user.data_agendamento).toLocaleDateString('pt-BR') %>
+                </td>
+
+                <!-- BOTÃO DE EDITAR -->
+                <td>
+                    <a href="/agendamentos/editar/<%= user.id %>">
+                        <button class="btn-solid theme-accent">
+                            Editar
+                        </button>
+                    </a>
+                </td>
+            </tr>
+
+        <% }) %>
+
+    </tbody>
+
+</table>
+    </main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>

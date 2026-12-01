@@ -1,0 +1,38 @@
+<!-- IMPORTAÇÃO DO HEADER -->
+<%- include('../partials/header') %>
+
+<main class="container my-2 flex-grow-1">
+
+    <h1 class="text-center">
+        EDITAR AGENDAMENTO
+    </h1>
+
+    <!-- FORMULÁRIO DE EDIÇÃO -->
+    <form action="/agendamentos/editar/<%= agendamentoEditado.id %>"
+        method="post">
+
+        <!-- DATA DO AGENDAMENTO -->
+        <div class="form-group">
+
+            <label for="data_agendamento">Nova data:</label>
+
+            <input type="date"
+                name="data_agendamento"
+                id="data_agendamento"
+                class="form-control"
+                value="<%= new Date(agendamentoEditado.data_agendamento).toLocaleDateString('sv-SE') %>"
+                required>
+
+        </div>
+
+        <!-- BOTÃO PARA SALVAR -->
+        <button type="submit" class="btn-subtle theme-success mt-3">
+            Salvar alterações
+        </button>
+
+    </form>
+
+</main>
+
+<!-- IMPORTAÇÃO DO FOOTER -->
+<%- include('../partials/footer') %>peo

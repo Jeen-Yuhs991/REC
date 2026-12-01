@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clínica Veterinária</title>
+
+    <!-- IMPORTAÇÃO DO CSS DO BOOTSTRAP -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe"
+        crossorigin="anonymous"
+    />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    <header class="bg-warning text-center">
+
+        <nav class="navbar sm:navbar-expand bg-1" data-bs-theme="dark">
+
+            <div class="container-fluid">
+
+                <!-- NOME DO SISTEMA -->
+                <a class="navbar-brand" href="/">
+                    C&G SOLUTIONS
+                </a>
+
+                <!-- MOSTRAR MENU SOMENTE SE ESTIVER LOGADO -->
+                <% if (usuario) { %>
+
+                    <div class="d-flex gap-3 align-items-center flex-wrap">
+
+                        <a class="nav-link" href="/">Início</a>
+
+                        <a class="nav-link" href="/tutores">Tutores</a>
+
+                        <a class="nav-link" href="/pets">Pets</a>
+
+                        <a class="nav-link" href="/agendamentos">Agendamentos</a>
+
+                        <!-- NOME DO USUÁRIO LOGADO -->
+                        <b>Olá, <%= usuario.nome %></b>
+
+                        <!-- BOTÃO DE LOGOUT -->
+                        <a href="/logout" class="btn-solid theme-danger">
+                            Sair
+                        </a>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </nav>
+
+    </header>
